@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admission.css' %}">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<div class="admission-page bg-gray-50 font-poppins">
+    <!-- Header -->
+    <section class="bg-blue-600 text-white py-20 text-center">
+        <div class="max-w-4xl mx-auto px-4">
+            <h1 class="text-4xl font-bold mb-4">Join Our Coaching Program</h1>
+            <p class="text-lg mb-6">Start your journey to academic success with our expert guidance.</p>
+            <a href="#admission-form" class="bg-pink-500 hover:bg-pink-600 px-6 py-3 rounded-full font-semibold transition duration-300 button-animate">Apply Now</a>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-5xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-700">How to Apply</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-gray-50 p-6 rounded-xl text-center shadow border-t-4 border-blue-500 button-animate">
+                    <h3 class="text-xl font-semibold mb-2">Fill Form</h3>
+                    <p>Complete our simple application form.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl text-center shadow border-t-4 border-blue-500 button-animate">
+                    <h3 class="text-xl font-semibold mb-2">Get Call</h3>
+                    <p>Our team will contact you for details.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl text-center shadow border-t-4 border-blue-500 button-animate">
+                    <h3 class="text-xl font-semibold mb-2">Pay Fees</h3>
+                    <p>Complete the payment process securely.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl text-center shadow border-t-4 border-blue-500 button-animate">
+                    <h3 class="text-xl font-semibold mb-2">Start Learning</h3>
+                    <p>Begin your classes with our top mentors.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admission Form -->
+    <section id="admission-form" class="py-20 bg-gradient-to-br from-blue-100 to-purple-100">
+        <div class="max-w-3xl mx-auto px-6 bg-white p-10 rounded-2xl shadow-lg">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">Admission Form</h2>
+                <p class="text-gray-600">Fill your details to get started</p>
+            </div>
+            <form class="space-y-6">
+                <div>
+                    <label class="block font-semibold mb-1">Full Name</label>
+                    <input type="text" class="w-full px-4 py-3 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400" required />
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Phone Number</label>
+                    <input type="tel" class="w-full px-4 py-3 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400" required />
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Email</label>
+                    <input type="email" class="w-full px-4 py-3 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Class/Grade</label>
+                    <input type="text" class="w-full px-4 py-3 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400" required />
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Course Interested In</label>
+                    <select class="w-full px-4 py-3 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400" required>
+                        <option value="">Select course</option>
+                        <option>JEE Preparation</option>
+                        <option>NEET Preparation</option>
+                        <option>Board Exams</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition duration-300 button-animate">Submit Application</button>
+            </form>
+        </div>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+body .admission-page {
+  font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.admission-page h1,
+.admission-page h2,
+.admission-page h3 {
+  letter-spacing: 0.02em;
+}
+
+/* Ensure admission form fields are white */
+.admission-page input,
+.admission-page select,
+.admission-page textarea {
+  background-color: #ffffff !important;
+  color: #0f172a;
+}

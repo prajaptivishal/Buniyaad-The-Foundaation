@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 py-8">
+    <div class="flex items-center justify-between mb-6 gap-4">
+        <div>
+            <h1 class="text-lg font-semibold text-slate-900">
+                Users
+            </h1>
+            <p class="text-xs text-slate-500">
+                Search and filter users by name, email, role, and class.
+            </p>
+        </div>
+        <div class="flex flex-col items-end gap-3">
+            {% if request.user.is_authenticated and request.user.is_staff_like %}
+                <div class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 p-1 text-xs">
+                    <a
+                        href="{% url 'resources:resource_search' %}"
+                        class="px-3 py-1 rounded-full text-slate-600 hover:text-slate-900"
+                    >
+                        Resources
+                    </a>
+                    <a
+                        href="{% url 'dashboard:admin_user_dashboard' %}"
+                        class="px-3 py-1 rounded-full bg-white text-slate-800 font-medium shadow-sm"
+                    >
+                        Users
+                    </a>
+                </div>
+            {% endif %}
+            <div class="mt-1 flex items-center gap-3">
+                <a
+                    href="{% url 'dashboard:user_create' %}"
+                    class="inline-flex items-center rounded-md bg-emerald-500 px-3 py-2 text-xs font-semibold text-white shadow-sm shadow-emerald-500/30 hover:bg-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/80"
+                >
+                    Add user
+                </a>
+                <a
+                    href="{% url 'dashboard:class_create' %}"
+                    class="inline-flex items-center rounded-md bg-slate-800 px-3 py-2 text-xs font-medium text-white hover:bg-slate-700"
+                >
+                    Add class
+                </a>
+                <a
+                    href="{% url 'dashboard:subject_create' %}"
+                    class="inline-flex items-center rounded-md bg-slate-800 px-3 py-2 text-xs font-medium text-white hover:bg-slate-700"
+                >
+                    Add subject
+                </a>
+                <a
+                    href="{% url 'dashboard:chapter_create' %}"
+                    class="inline-flex items-center rounded-md bg-slate-800 px-3 py-2 text-xs font-medium text-white hover:bg-slate-700"
+                >
+                    Add chapter
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <form method="get" class="mb-6 grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+        <div class="space-y-1.5">
+            <label class="block text-xs font-medium text-slate-700">
+                Search
+            </label>
+            <input
+                type="text"
+                name="q"
+                value="{{ search_term }}"
+                placeholder="Name, username, or email"
+                class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/70 focus:border-sky-500/70"
+            >
+        </div>
+        <div class="space-y-1.5">
+            <label class="block text-xs font-medium text-slate-700">
+                Role
+            </label>
+            <select
+                name="role"
+                class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/70 focus:border-sky-500/70"
+            >
+                <option value="">All roles</option>
+                {% for role in roles %}
+                    <option value="{{ role.id }}" {% if selected_role_id|default:'' == role.id|stringformat:"s" %}selected{% endif %}>
+                        {{ role.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="space-y-1.5">
+            <label class="block text-xs font-medium text-slate-700">
+                Class
+            </label>
+            <select
+                name="class"
+                class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/70 focus:border-sky-500/70"
+            >
+                <option value="">All classes</option>
+                {% for cls in classes %}
+                    <option value="{{ cls.id }}" {% if selected_class_id|default:'' == cls.id|stringformat:"s" %}selected{% endif %}>
+                        {{ cls.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="space-y-1.5">
+            <label class="block text-xs font-medium text-slate-700">
+                Status
+            </label>
+            <select
+                name="active"
+                class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/70 focus:border-sky-500/70"
+            >
+                <option value="">All users</option>
+                <option value="1" {% if is_active_param == "1" %}selected{% endif %}>Active</option>
+                <option value="0" {% if is_active_param == "0" %}selected{% endif %}>Inactive</option>
+            </select>
+        </div>
+        <div class="md:col-span-4 flex justify-end">
+            <button
+                type="submit"
+                class="rounded-md bg-blue-500 px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-blue-500/30 hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/80"
+            >
+                Apply filters
+            </button>
+        </div>
+    </form>
+
+    <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <table class="min-w-full text-xs">
+            <thead class="bg-slate-100 text-slate-600 border-b border-slate-200">
+                <tr>
+                    <th class="px-4 py-2 text-left font-medium">Name</th>
+                    <th class="px-4 py-2 text-left font-medium">Username</th>
+                    <th class="px-4 py-2 text-left font-medium">Email</th>
+                    <th class="px-4 py-2 text-left font-medium">Role</th>
+                    <th class="px-4 py-2 text-left font-medium">Class</th>
+                    <th class="px-4 py-2 text-left font-medium">Status</th>
+                    <th class="px-4 py-2 text-left font-medium">Joined</th>
+                    <th class="px-4 py-2 text-right font-medium">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                {% for user in users %}
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-2 whitespace-nowrap text-slate-900">
+                            {% if user.first_name or user.last_name %}
+                                {{ user.first_name }} {{ user.last_name }}
+                            {% else %}
+                                <span class="text-slate-400">N/A</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-4 py-2 whitespace-nowrap text-slate-900">
+                            {{ user.username }}
+                        </td>
+                        <td class="px-4 py-2 whitespace-nowrap text-slate-700">
+                            {{ user.email|default:"—" }}
+                        </td>
+                        <td class="px-4 py-2 whitespace-nowrap text-slate-700">
+                            {{ user.role.name|default:"—" }}
+                        </td>
+                        <td class="px-4 py-2 whitespace-nowrap text-slate-700">
+                            {{ user.assigned_class.name|default:"—" }}
+                        </td>
+                        <td class="px-4 py-2 whitespace-nowrap">
+                            {% if user.is_active %}
+                                <span class="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 border border-emerald-200">
+                                    Active
+                                </span>
+                            {% else %}
+                                <span class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 border border-slate-300">
+                                    Inactive
+                                </span>
+                            {% endif %}
+                        </td>
+                        <td class="px-4 py-2 whitespace-nowrap text-slate-500">
+                            {{ user.date_joined|date:"Y-m-d" }}
+                        </td>
+                        <td class="px-4 py-2 whitespace-nowrap text-right">
+                            <a
+                                href="{% url 'dashboard:user_update' user.pk %}"
+                                class="inline-flex items-center rounded-md bg-slate-800 px-2 py-1 text-[11px] font-medium text-white hover:bg-slate-700"
+                            >
+                                Edit
+                            </a>
+                            {% if request.user.pk != user.pk %}
+                                <form
+                                    action="{% url 'dashboard:user_delete' user.pk %}"
+                                    method="post"
+                                    class="inline-block ml-1"
+                                    onsubmit="return confirm('Are you sure you want to delete this user?');"
+                                >
+                                    {% csrf_token %}
+                                    <button
+                                        type="submit"
+                                        class="inline-flex items-center rounded-md bg-red-600 px-2 py-1 text-[11px] font-medium text-white hover:bg-red-700"
+                                    >
+                                        Delete
+                                    </button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="7" class="px-4 py-6 text-center text-slate-500">
+                            No users found for the selected filters.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

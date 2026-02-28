@@ -1,0 +1,383 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-8">
+    <div class="mb-6 flex items-center justify-between gap-4">
+        <div>
+            <h1 class="text-lg font-semibold text-slate-900">
+                {{ title }}
+            </h1>
+            <p class="text-xs text-slate-500">
+                Manage user details including role, class, and access.
+            </p>
+        </div>
+        <div class="flex flex-col items-end gap-3">
+            {% if request.user.is_authenticated and request.user.is_staff_like %}
+                <div class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 p-1 text-xs">
+                    <a
+                        href="{% url 'resources:resource_search' %}"
+                        class="px-3 py-1 rounded-full text-slate-600 hover:text-slate-900"
+                    >
+                        Resources
+                    </a>
+                    <a
+                        href="{% url 'dashboard:admin_user_dashboard' %}"
+                        class="px-3 py-1 rounded-full bg-white text-slate-800 font-medium shadow-sm"
+                    >
+                        Users
+                    </a>
+                </div>
+            {% endif %}
+            <a
+                href="{% url 'dashboard:admin_user_dashboard' %}"
+                class="mt-1 rounded-md bg-slate-800 px-3 py-2 text-xs font-medium text-white hover:bg-slate-700"
+            >
+                Back to users
+            </a>
+        </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg shadow-slate-200/70">
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="mb-4 space-y-2">
+                    {% for error in form.non_field_errors %}
+                        <div class="text-xs rounded-md px-3 py-2 bg-red-50 text-red-700 border border-red-200">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-1.5 md:col-span-2">
+                    <label class="block text-xs font-medium text-slate-700">
+                        Role
+                    </label>
+                    {{ form.role }}
+                    {% if form.role.errors %}
+                        <p class="text-[11px] text-red-400 mt-1">
+                            {{ form.role.errors.0 }}
+                        </p>
+                    {% endif %}
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-medium text-slate-700">
+                        Username
+                    </label>
+                    <input
+                        type="text"
+                        name="{{ form.username.name }}"
+                        value="{{ form.username.value|default_if_none:'' }}"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/70 focus:border-sky-500/70"
+                        required
+                    >
+                    {% if form.username.errors %}
+                        <p class="text-[11px] text-red-400 mt-1">
+                            {{ form.username.errors.0 }}
+                        </p>
+                    {% endif %}
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-medium text-slate-700">
+                        Email
+                    </label>
+                    <input
+                        type="email"
+                        name="{{ form.email.name }}"
+                        value="{{ form.email.value|default_if_none:'' }}"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/70 focus:border-sky-500/70"
+                    >
+                    {% if form.email.errors %}
+                        <p class="text-[11px] text-red-400 mt-1">
+                            {{ form.email.errors.0 }}
+                        </p>
+                    {% endif %}
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-medium text-slate-700">
+                        First name
+                    </label>
+                    <input
+                        type="text"
+                        name="{{ form.first_name.name }}"
+                        value="{{ form.first_name.value|default_if_none:'' }}"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/70 focus:border-sky-500/70"
+                    >
+                    {% if form.first_name.errors %}
+                        <p class="text-[11px] text-red-400 mt-1">
+                            {{ form.first_name.errors.0 }}
+                        </p>
+                    {% endif %}
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-medium text-slate-700">
+                        Last name
+                    </label>
+                    <input
+                        type="text"
+                        name="{{ form.last_name.name }}"
+                        value="{{ form.last_name.value|default_if_none:'' }}"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/70 focus:border-sky-500/70"
+                    >
+                    {% if form.last_name.errors %}
+                        <p class="text-[11px] text-red-400 mt-1">
+                            {{ form.last_name.errors.0 }}
+                        </p>
+                    {% endif %}
+                </div>
+
+                <div id="student-class-group" class="space-y-1.5">
+                    <label class="block text-xs font-medium text-slate-700">
+                        Student class
+                    </label>
+                    {{ form.assigned_class }}
+                    {% if form.assigned_class.errors %}
+                        <p class="text-[11px] text-red-400 mt-1">
+                            {{ form.assigned_class.errors.0 }}
+                        </p>
+                    {% endif %}
+                </div>
+
+                <div id="teaching-classes-group" class="space-y-1.5">
+                    <label class="block text-xs font-medium text-slate-700">
+                        Teaching classes
+                    </label>
+                    <div>
+                        <select
+                            id="teaching-class-picker"
+                            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/70 focus:border-sky-500/70"
+                        >
+                            <option value="">Select class</option>
+                            {% for cls in form.teaching_classes.field.queryset %}
+                                <option value="{{ cls.pk }}">{{ cls }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div
+                        id="teaching-classes-selected"
+                        class="mt-2 flex flex-wrap gap-2 text-[11px]"
+                    ></div>
+                    <div class="hidden">
+                        {{ form.teaching_classes }}
+                    </div>
+                    {% if form.teaching_classes.errors %}
+                        <p class="text-[11px] text-red-400 mt-1">
+                            {{ form.teaching_classes.errors.0 }}
+                        </p>
+                    {% endif %}
+                </div>
+
+                <div id="student-fields" class="space-y-4 md:col-span-2">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-1.5">
+                            <label class="block text-xs font-medium text-slate-700">
+                                Student mobile number
+                            </label>
+                            <input
+                                type="text"
+                                name="{{ form.student_mobile_number.name }}"
+                                value="{{ form.student_mobile_number.value|default_if_none:'' }}"
+                                class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/70 focus:border-sky-500/70"
+                            >
+                            {% if form.student_mobile_number.errors %}
+                                <p class="text-[11px] text-red-400 mt-1">
+                                    {{ form.student_mobile_number.errors.0 }}
+                                </p>
+                            {% endif %}
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="block text-xs font-medium text-slate-700">
+                                Guardian name
+                            </label>
+                            <input
+                                type="text"
+                                name="{{ form.guardian_name.name }}"
+                                value="{{ form.guardian_name.value|default_if_none:'' }}"
+                                class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/70 focus:border-sky-500/70"
+                            >
+                            {% if form.guardian_name.errors %}
+                                <p class="text-[11px] text-red-400 mt-1">
+                                    {{ form.guardian_name.errors.0 }}
+                                </p>
+                            {% endif %}
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="block text-xs font-medium text-slate-700">
+                                Guardian mobile number
+                            </label>
+                            <input
+                                type="text"
+                                name="{{ form.guardian_mobile_number.name }}"
+                                value="{{ form.guardian_mobile_number.value|default_if_none:'' }}"
+                                class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/70 focus:border-sky-500/70"
+                            >
+                            {% if form.guardian_mobile_number.errors %}
+                                <p class="text-[11px] text-red-400 mt-1">
+                                    {{ form.guardian_mobile_number.errors.0 }}
+                                </p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-medium text-slate-700">
+                        Password
+                        {% if title == "Edit user" %}
+                            <span class="text-slate-500">(leave blank to keep current)</span>
+                        {% endif %}
+                    </label>
+                    {{ form.password1 }}
+                    {% if form.password1.errors %}
+                        <p class="text-[11px] text-red-400 mt-1">
+                            {{ form.password1.errors.0 }}
+                        </p>
+                    {% endif %}
+                </div>
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-medium text-slate-700">
+                        Confirm password
+                    </label>
+                    {{ form.password2 }}
+                    {% if form.password2.errors %}
+                        <p class="text-[11px] text-red-400 mt-1">
+                            {{ form.password2.errors.0 }}
+                        </p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <label class="inline-flex items-center gap-2 text-xs text-slate-700">
+                    {{ form.is_active }}
+                    <span>Active</span>
+                </label>
+            </div>
+
+            <div class="pt-4 flex justify-end gap-3">
+                <a
+                    href="{% url 'dashboard:admin_user_dashboard' %}"
+                    class="rounded-md bg-slate-800 px-4 py-2 text-xs font-medium text-white hover:bg-slate-700"
+                >
+                    Cancel
+                </a>
+                <button
+                    type="submit"
+                    class="rounded-md bg-blue-500 px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-blue-500/30 hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/80"
+                >
+                    Save user
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+    (function() {
+        var roleSelect = document.getElementById("id_role");
+        var studentFields = document.getElementById("student-fields");
+        var studentClassGroup = document.getElementById("student-class-group");
+        var teachingClassesGroup = document.getElementById("teaching-classes-group");
+        var hiddenTeachingSelect = document.getElementById("id_teaching_classes");
+        var teachingPicker = document.getElementById("teaching-class-picker");
+        var teachingSelectedContainer = document.getElementById("teaching-classes-selected");
+
+        function toggleByRole() {
+            if (!roleSelect) return;
+            var option = roleSelect.options[roleSelect.selectedIndex];
+            var label = option && option.text ? option.text.toLowerCase() : "";
+            var isStudent = label.indexOf("student") !== -1;
+            var isTeacher = label.indexOf("teacher") !== -1;
+
+            if (studentFields) {
+                studentFields.style.display = isStudent ? "" : "none";
+            }
+            if (studentClassGroup) {
+                studentClassGroup.style.display = isStudent ? "" : "none";
+            }
+            if (teachingClassesGroup) {
+                teachingClassesGroup.style.display = isTeacher ? "" : "none";
+            }
+        }
+
+        function refreshTeachingClassesUI() {
+            if (!hiddenTeachingSelect || !teachingSelectedContainer) return;
+            teachingSelectedContainer.innerHTML = "";
+            for (var i = 0; i < hiddenTeachingSelect.options.length; i++) {
+                var opt = hiddenTeachingSelect.options[i];
+                if (!opt.selected || !opt.value) continue;
+                var pill = document.createElement("span");
+                pill.className = "inline-flex items-center gap-1 rounded-full bg-slate-800 px-2 py-1 text-slate-100";
+                pill.setAttribute("data-value", opt.value);
+                var text = document.createElement("span");
+                text.textContent = opt.text;
+                var removeBtn = document.createElement("button");
+                removeBtn.type = "button";
+                removeBtn.className = "ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full border border-red-500/60 text-[10px] text-red-300 hover:bg-red-500/10";
+                removeBtn.setAttribute("data-value", opt.value);
+                removeBtn.textContent = "−";
+                pill.appendChild(text);
+                pill.appendChild(removeBtn);
+                teachingSelectedContainer.appendChild(pill);
+            }
+        }
+
+        function addTeachingClass() {
+            if (!hiddenTeachingSelect || !teachingPicker) return;
+            var value = teachingPicker.value;
+            if (!value) return;
+            for (var i = 0; i < hiddenTeachingSelect.options.length; i++) {
+                var opt = hiddenTeachingSelect.options[i];
+                if (opt.value === value) {
+                    opt.selected = true;
+                    break;
+                }
+            }
+            teachingPicker.value = "";
+            refreshTeachingClassesUI();
+        }
+
+        function removeTeachingClass(value) {
+            if (!hiddenTeachingSelect) return;
+            for (var i = 0; i < hiddenTeachingSelect.options.length; i++) {
+                var opt = hiddenTeachingSelect.options[i];
+                if (opt.value === value) {
+                    opt.selected = false;
+                    break;
+                }
+            }
+            refreshTeachingClassesUI();
+        }
+
+        if (roleSelect) {
+            roleSelect.addEventListener("change", toggleByRole);
+        }
+        toggleByRole();
+
+        if (teachingPicker) {
+            teachingPicker.addEventListener("change", addTeachingClass);
+        }
+        if (teachingSelectedContainer) {
+            teachingSelectedContainer.addEventListener("click", function (event) {
+                var target = event.target;
+                if (!target || target.tagName !== "BUTTON") return;
+                var value = target.getAttribute("data-value");
+                if (!value) return;
+                removeTeachingClass(value);
+            });
+        }
+
+        refreshTeachingClassesUI();
+    })();
+</script>
+{% endblock %}

@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<div class="about-page">
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <h1>About Buniyaad</h1>
+            <p>Building Strong Foundations for Academic Excellence</p>
+        </div>
+    </section>
+
+    <!-- About Content Section -->
+    <section class="about-content-section">
+        <div class="container">
+            <div class="about-intro">
+                <h2>Buniyaad – Premier Coaching Institute of Gopalganj</h2>
+                <div class="about-text">
+                    <p>Welcome to Buniyaad – where learning is not just about books, but about building confidence, clarity, and character. We believe that strong foundations create unstoppable futures, and that’s exactly what we aim to provide for every student who walks through our doors.</p>
+                    <p>At Buniyaad, we blend focused academic guidance with a supportive environment to help students excel in both board exams and competitive challenges. From concept clarity to consistent practice, we leave no stone unturned in helping students realize their full potential.</p>
+                    <p>Driven by passionate educators and a student-first mindset, Buniyaad is more than just a coaching center – it's a launchpad for future achievers. Our goal is simple: to inspire ambition, instill discipline, and deliver results that speak for themselves.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission-section">
+        <div class="container">
+            <div class="mission-card">
+                <div class="mission-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <div class="mission-content">
+                    <h2>Our Mission</h2>
+                    <p>As young and enthusiastic educators, we have taken up the responsibility of educating "Young India" and building a better, educated world. Our approach ensures that every student achieves success in every sphere of life. At our institute, the combination of enthusiasm and experience sets us apart from the rest.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Differentiators Section -->
+    <section class="differentiators">
+        <div class="container">
+            <h2>What Makes Us Different</h2>
+            <div class="diff-grid">
+                <div class="diff-item">
+                    <div class="diff-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Well-Qualified Teachers</h3>
+                    <p>Our faculty consists of highly educated and experienced professionals dedicated to student success.</p>
+                </div>
+                <div class="diff-item">
+                    <div class="diff-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>Digital Classes</h3>
+                    <p>All subjects taught using modern digital classroom technology for better understanding.</p>
+                </div>
+                <div class="diff-item">
+                    <div class="diff-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Video Lectures</h3>
+                    <p>Comprehensive video lectures and monthly tests to track progress.</p>
+                </div>
+                <div class="diff-item">
+                    <div class="diff-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Special Support</h3>
+                    <p>Sunday classes dedicated to helping weaker students catch up.</p>
+                </div>
+                <div class="diff-item">
+                    <div class="diff-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Progress Reports</h3>
+                    <p>Regular detailed progress reports to keep students and parents informed.</p>
+                </div>
+                <div class="diff-item">
+                    <div class="diff-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Olympiad Prep</h3>
+                    <p>Special classes focused on preparing students for various Olympiad competitions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Do Section -->
+    <section class="what-we-do">
+        <div class="container">
+            <h2>What We Do</h2>
+            <div class="wwd-container">
+                <div class="wwd-item">
+                    <div class="wwd-image">
+                        <img src="{% static 'images/buniyaad/classroom2.jpg' %}" alt="Smart Classes">
+                    </div>
+                    <div class="wwd-content">
+                        <h3>Smart Classes</h3>
+                        <p>Smart classes make learning more interactive and engaging by utilizing visual content, making it easier for students to understand complex concepts. Our digital classrooms are equipped with the latest technology to enhance the learning experience.</p>
+                    </div>
+                </div>
+                <div class="wwd-item reverse">
+                    <div class="wwd-content">
+                        <h3>Special Attention to Weak Students</h3>
+                        <p>We provide personalized attention to help students excel academically by fostering strong teacher-student relationships that encourage learning. Our faculty dedicates extra time to ensure every student grasps the concepts thoroughly.</p>
+                    </div>
+                    <div class="wwd-image">
+                        <img src="{% static 'images/buniyaad/classroom1.jpg' %}" alt="Special Attention">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories Section -->
+    <section class="success-stories">
+        <div class="container">
+            <h2>Our Success Stories</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" data-count="81">81</div>
+                    <div class="stat-title">Success Rate</div>
+                    <div class="stat-desc">All our board students passed with flying colors, securing merit ranks.</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-count="81">81</div>
+                    <div class="stat-title">Happy Students</div>
+                    <div class="stat-desc">We ensure our students are always engaged, motivated, and happy.</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-count="80">80</div>
+                    <div class="stat-title">Olympiad Qualifiers</div>
+                    <div class="stat-desc">Many students qualified for prestigious national Olympiads like NSO and IMO.</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-count="81">81</div>
+                    <div class="stat-title">Awards Won</div>
+                    <div class="stat-desc">Our students consistently win awards in school competitions.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Section -->
+    <section class="faculty-section">
+        <div class="container">
+            <h2>Our Faculty Members</h2>
+            <div class="faculty-grid">
+                <div class="faculty-card">
+                    <div class="faculty-img">
+                        <img src="{% static 'images/buniyaad/Binay.png' %}" alt="Binay Kumar">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Binay Kumar</h3>
+                        <p class="faculty-qual">B.sc Maths(Hons)</p>
+                        <p class="faculty-dept">Director</p>
+                    </div>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-img">
+                        <img src="{% static 'images/buniyaad/ravisir.jpg' %}" alt="Ravinandan Sir">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Ravinandan Sir</h3>
+                        <p class="faculty-qual">M.Tech(YMCA)</p>
+                        <p class="faculty-dept">Faculty</p>
+                    </div>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-img">
+                        <img src="{% static 'images/buniyaad/subhamsir.png' %}" alt="Saurabh Sir">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Saurabh Sir</h3>
+                        <p class="faculty-qual">B.A., Eng(BHU)</p>
+                        <p class="faculty-dept">Faculty</p>
+                    </div>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-img">
+                        <img src="{% static 'images/buniyaad/rajan.png' %}" alt="Rajan Sharma">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Rajan Sharma</h3>
+                        <p class="faculty-qual">B.Tech(IIT Patna)</p>
+                        <p class="faculty-dept">Faculty</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

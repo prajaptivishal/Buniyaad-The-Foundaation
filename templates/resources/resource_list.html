@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 py-8">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-20 mb-6">
+        <div>
+            <h1 class="text-lg font-semibold text-slate-900">
+                Learning Resources
+            </h1>
+            <p class="text-xs text-slate-500">
+                Search notes and videos available for your role and class.
+            </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 text-xs">
+            <div class="rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-sm">
+                <div class="text-[10px] uppercase tracking-wide text-slate-500">
+                    Your role
+                </div>
+                <div class="mt-0.5 text-slate-800">
+                    {{ request.user.role.name|default:"Not assigned" }}
+                </div>
+            </div>
+            <div class="rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-sm">
+                <div class="text-[10px] uppercase tracking-wide text-slate-500">
+                    Your class
+                </div>
+                <div class="mt-0.5 text-slate-800">
+                    {{ request.user.assigned_class.name|default:"Not assigned" }}
+                </div>
+            </div>
+            <div class="rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 shadow-sm">
+                <div class="text-[10px] uppercase tracking-wide text-sky-600">
+                    Available resources
+                </div>
+                <div class="mt-0.5 flex items-baseline gap-2">
+                    <span class="text-sm font-semibold text-slate-900">
+                        {{ summary.total }}
+                    </span>
+                    <span class="text-[11px] text-sky-700">
+                        {{ summary.notes }} notes · {{ summary.videos }} videos
+                    </span>
+                </div>
+            </div>
+        </div>
+        {% if request.user.is_authenticated and request.user.is_staff_like %}
+            <div class="flex flex-col items-end gap-3 md:ml-12">
+                <div class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 p-1 text-xs">
+                    <a
+                        href="{% url 'resources:resource_search' %}"
+                        class="px-3 py-1 rounded-full bg-white text-slate-800 font-medium shadow-sm"
+                    >
+                        Resources
+                    </a>
+                    <a
+                        href="{% url 'dashboard:admin_user_dashboard' %}"
+                        class="px-3 py-1 rounded-full text-slate-600 hover:text-slate-900"
+                    >
+                        Users
+                    </a>
+                </div>
+                <a
+                    href="{% url 'resources:resource_create' %}"
+                    class="mt-1 inline-flex items-center rounded-md bg-emerald-500 px-3 py-2 text-xs font-semibold text-white shadow-sm shadow-emerald-500/30 hover:bg-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/80"
+                >
+                    Upload resource
+                </a>
+            </div>
+        {% endif %}
+    </div>
+
+    <form method="get" class="mb-6 grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+        <div class="space-y-1.5 md:col-span-2">
+            <label class="block text-xs font-medium text-slate-700">
+                Title
+            </label>
+            <input
+                type="text"
+                name="q"
+                value="{{ query }}"
+                placeholder="Search by title"
+                class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/70 focus:border-sky-500/70"
+            >
+        </div>
+        <div class="space-y-1.5">
+            <label class="block text-xs font-medium text-slate-700">
+                Subject
+            </label>
+            <select
+                name="subject"
+                class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/70 focus:border-sky-500/70"
+            >
+                <option value="">All subjects</option>
+                {% for subject in subjects %}
+                    <option value="{{ subject.id }}" {% if selected_subject_id|default:'' == subject.id|stringformat:"s" %}selected{% endif %}>
+                        {{ subject.academic_class.name }} · {{ subject.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="space-y-1.5">
+            <label class="block text-xs font-medium text-slate-700">
+                Type
+            </label>
+            <select
+                name="type"
+                class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/70 focus:border-sky-500/70"
+            >
+                <option value="">All types</option>
+                <option value="note" {% if selected_type == "note" %}selected{% endif %}>Notes</option>
+                <option value="video" {% if selected_type == "video" %}selected{% endif %}>Videos</option>
+            </select>
+        </div>
+        <div class="md:col-span-4 flex justify-end">
+            <button
+                type="submit"
+                class="rounded-md bg-blue-500 px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-blue-500/30 hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/80"
+            >
+                Search
+            </button>
+        </div>
+    </form>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {% for resource in resources %}
+            <div class="rounded-xl border border-slate-200 bg-white p-4 flex flex-col gap-2 shadow-sm">
+                <div class="flex items-center justify-between gap-2">
+                    <h2 class="text-sm font-semibold text-slate-900">
+                        {{ resource.title }}
+                    </h2>
+                    <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium
+                        {% if resource.resource_type == 'video' %}
+                            bg-purple-50 text-purple-700 border border-purple-200
+                        {% else %}
+                            bg-emerald-50 text-emerald-700 border border-emerald-200
+                        {% endif %}
+                    ">
+                        {{ resource.get_resource_type_display }}
+                    </span>
+                </div>
+                {% if resource.subject %}
+                    <div class="text-[11px] text-slate-500">
+                        {{ resource.subject.academic_class.name }} · {{ resource.subject.name }}
+                        {% if resource.chapter %}
+                            · Chapter {{ resource.chapter.number }}
+                        {% endif %}
+                    </div>
+                {% endif %}
+                {% if resource.description %}
+                    <p class="text-xs text-slate-600 line-clamp-3">
+                        {{ resource.description }}
+                    </p>
+                {% endif %}
+                <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+                    {% if resource.file %}
+                        <a
+                            href="{{ resource.file.url }}"
+                            class="inline-flex items-center rounded-md bg-slate-800 px-2 py-1 text-[11px] font-medium text-white hover:bg-slate-700"
+                        >
+                            Download file
+                        </a>
+                    {% endif %}
+                    {% if resource.video_url %}
+                        <a
+                            href="{{ resource.video_url }}"
+                            target="_blank"
+                            class="inline-flex items-center rounded-md bg-slate-800 px-2 py-1 text-[11px] font-medium text-white hover:bg-slate-700"
+                        >
+                            Open video
+                        </a>
+                    {% endif %}
+                    <span class="ml-auto text-[10px] text-slate-400">
+                        Updated {{ resource.updated_at|date:"Y-m-d" }}
+                    </span>
+                    {% if request.user.is_authenticated and request.user.is_staff_like %}
+                        <form
+                            action="{% url 'resources:resource_delete' resource.pk %}"
+                            method="post"
+                            class="inline-block ml-2"
+                            onsubmit="return confirm('Are you sure you want to delete this resource?');"
+                        >
+                            {% csrf_token %}
+                            <button
+                                type="submit"
+                                class="inline-flex items-center rounded-md bg-red-600 px-2 py-1 text-[11px] font-medium text-white hover:bg-red-700"
+                            >
+                                Delete
+                            </button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        {% empty %}
+            <div class="md:col-span-2 rounded-xl border border-slate-200 bg-white p-6 text-center text-slate-500 text-sm shadow-sm">
+                No resources found for your search and permissions.
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

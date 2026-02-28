@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/facilities.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<div class="facilities-page">
+    <!-- Hero Section -->
+    <section class="facilities-hero">
+        <h1>Building Strong <span>Foundations</span></h1>
+        <p>At Buniyaad - The Foundation, we provide world-class infrastructure and learning resources to help our students achieve academic excellence in competitive exams.</p>
+    </section>
+
+    <!-- Facilities Grid -->
+    <section class="facilities-container">
+        <div class="section-title">
+            <h2>Our Premier Facilities</h2>
+        </div>
+        <div class="facilities-grid">
+            <div class="facility-card">
+                <div class="facility-img">
+                    <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Smart Classes">
+                </div>
+                <div class="facility-content">
+                    <div class="facility-icon">
+                        <i class="fas fa-tv"></i>
+                    </div>
+                    <h3>Interactive Smart Classes</h3>
+                    <p>Digitally equipped classrooms with interactive panels, 3D learning modules, and multimedia content to make complex concepts easier to understand. Our smart classes enhance retention through visual learning techniques.</p>
+                </div>
+            </div>
+
+            <div class="facility-card">
+                <div class="facility-img">
+                    <img src="https://images.unsplash.com/photo-1566669437686-0f29df1a27a3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Security">
+                </div>
+                <div class="facility-content">
+                    <div class="facility-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Comprehensive Security</h3>
+                    <p>24/7 CCTV surveillance with 50+ cameras, biometric access control, and dedicated security personnel to ensure complete safety of all students within our premises.</p>
+                </div>
+            </div>
+
+            <div class="facility-card">
+                <div class="facility-img">
+                    <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Study Materials">
+                </div>
+                <div class="facility-content">
+                    <div class="facility-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Expert-Crafted Study Material</h3>
+                    <p>Comprehensive study packages developed by our faculty including concept notes, shortcut methods, and question banks specifically designed for JEE/NEET preparation.</p>
+                </div>
+            </div>
+
+            <div class="facility-card">
+                <div class="facility-img">
+                    <img src="https://images.unsplash.com/photo-1510172951991-856a62a9e395?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Printed Notes">
+                </div>
+                <div class="facility-content">
+                    <div class="facility-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>High-Quality Printed Notes</h3>
+                    <p>Chapter-wise printed notes with highlighted important points, memory maps, and previous year questions compilation for quick revision before exams.</p>
+                </div>
+            </div>
+
+            <div class="facility-card">
+                <div class="facility-img">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Test Series">
+                </div>
+                <div class="facility-content">
+                    <div class="facility-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3>All-India Test Series</h3>
+                    <p>Structured testing program with weekly chapter tests, monthly full syllabus tests, and grand mock tests simulating actual exam environment with detailed performance analysis.</p>
+                </div>
+            </div>
+
+            <div class="facility-card">
+                <div class="facility-img">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Environment">
+                </div>
+                <div class="facility-content">
+                    <div class="facility-icon">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <h3>Distraction-Free Environment</h3>
+                    <p>Air-conditioned, soundproof classrooms with comfortable ergonomic seating designed to maximize concentration and learning efficiency for long study hours.</p>
+                </div>
+            </div>
+
+            <div class="facility-card">
+                <div class="facility-img">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Faculty">
+                </div>
+                <div class="facility-content">
+                    <div class="facility-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>Elite Faculty Team</h3>
+                    <p>Highly qualified teachers including IIT/NIT alumni, medical professionals, and PhD holders with 10+ years of experience in training top rankers.</p>
+                </div>
+            </div>
+
+            <div class="facility-card">
+                <div class="facility-img">
+                    <img src="https://images.unsplash.com/photo-1571260898933-5f3f8fc8b24d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Guidance">
+                </div>
+                <div class="facility-content">
+                    <div class="facility-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Special Guidance Program</h3>
+                    <p>Personalized mentorship from IITians/NITians and medical professionals including study planning, exam strategies, and motivation sessions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Unique Features Section -->
+    <section class="unique-features">
+        <div class="section-title">
+            <h2 style="color: white;">Why Choose Buniyaad?</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>Concept Clarity Focus</h3>
+                <p>Our teaching methodology emphasizes fundamental understanding through visualization techniques and real-world applications rather than rote learning.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <h3>Performance Tracking</h3>
+                <p>Advanced analytics dashboard to track progress, identify weak areas, and provide customized improvement plans for each student.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-user-friends"></i>
+                </div>
+                <h3>Personalized Attention</h3>
+                <p>Limited batch sizes (max 25 students) ensuring individual attention and regular one-on-one doubt clearing sessions.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+                <h3>24/7 Doubt Support</h3>
+                <p>Round-the-clock doubt resolution through our online portal, WhatsApp groups, and dedicated faculty support hours.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3>Alumni Network</h3>
+                <p>Access to our network of successful alumni from IITs, NITs, and medical colleges for guidance and mentorship.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h3>Wellness Program</h3>
+                <p>Regular stress management workshops, yoga sessions, and counseling to maintain student well-being during preparation.</p>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

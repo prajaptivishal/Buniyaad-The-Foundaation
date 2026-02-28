@@ -1,0 +1,203 @@
+/* dedicated styles for the public landing page */
+
+/* Top slider spacing similar to original site */
+.home-slider-section {
+    padding: 25px 0 15px 0;
+}
+
+.slider-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.slider-card {
+    width: 90%;
+    max-width: 100%;
+    height: 500px;
+}
+
+/* Reduce image height inside slider while keeping card size */
+.slider-card .hero-slide img {
+    max-height: 420px;
+    width: 100%;
+    object-fit: contain;
+}
+
+/* Testimonial section styles adapted from original site */
+.testimonial-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.testimonial-container h2 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 50px;
+    color: #222;
+    position: relative;
+}
+
+.testimonial-container h2::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: #4a89dc;
+    margin: 15px auto 0;
+}
+
+.main-testimonial {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+}
+
+.testimonial-content {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.testimonial-image {
+    flex: 0 0 300px;
+}
+
+.testimonial-image img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.testimonial-text {
+    flex: 1;
+}
+
+.testimonial-text p {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    color: #555;
+}
+
+.student-info {
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+.student-info strong {
+    font-size: 1.3rem;
+    display: block;
+    margin-bottom: 5px;
+    color: #222;
+}
+
+.student-info span {
+    font-size: 1rem;
+    color: #666;
+}
+
+.testimonial-thumbnails {
+    position: relative;
+    padding: 0 50px;
+}
+
+.thumbnails-container {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding-bottom: 20px;
+}
+
+.thumbnails-container::-webkit-scrollbar {
+    display: none;
+}
+
+.thumbnail {
+    flex: 0 0 350px;
+    background: rgb(193, 244, 244);
+    border-radius: 8px;
+    padding: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border: 2px solid transparent;
+}
+
+.thumbnail:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.thumbnail.active {
+    border-color: #4a89dc;
+}
+
+.thumbnail p {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+.thumbnail .student-info {
+    border-top: none;
+    padding-top: 0;
+}
+
+.testimonial-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.testimonial-controls button {
+    background: #4a89dc;
+    color: #ffffff;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.testimonial-controls button:hover {
+    background: #3a6cb0;
+    transform: scale(1.05);
+}
+
+@media (max-width: 992px) {
+    .testimonial-content {
+        flex-direction: column;
+    }
+
+    .testimonial-image {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 300px;
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .thumbnail {
+        flex: 0 0 280px;
+    }
+
+    .testimonial-thumbnails {
+        padding: 0 20px;
+    }
+}

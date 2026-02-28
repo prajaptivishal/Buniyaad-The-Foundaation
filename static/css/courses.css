@@ -1,0 +1,89 @@
+/* Copied from Buniyaad-main/css/course.css (core parts) */
+body .courses-page {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  background-color: #f5f7fa;
+}
+
+.course-section {
+  background: linear-gradient(135deg, #d8f0f7, #d5eef5);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  border: 1px solid #e0e0e0;
+}
+
+.course-section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.course-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2c3e50;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.course-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: #3498db;
+  border-radius: 2px;
+}
+
+.subject-chip {
+  background-color: #3498db;
+  color: white;
+  padding: 0.5rem 1.2rem;
+  border-radius: 25px;
+  margin: 0.4rem;
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.subject-chip:hover {
+  background-color: #2980b9;
+  transform: scale(1.05);
+}
+
+.fee-badge {
+  background: linear-gradient(135deg, #3498db, #2c3e50);
+  color: white;
+  padding: 0.7rem 2rem;
+  border-radius: 25px;
+  font-weight: 600;
+  display: inline-block;
+  margin-top: 1rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cta-button {
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  transform: scale(1.05);
+}
+
+.summer-camp-compact {
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.summer-camp-compact:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.camp-header {
+  position: relative;
+  overflow: hidden;
+}

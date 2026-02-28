@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/courses.css' %}">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<div class="courses-page">
+    <!-- Summer Camp Compact -->
+    <section class="summer-camp-compact mx-auto my-10 max-w-6xl rounded-3xl shadow-2xl overflow-hidden border border-gray-200">
+        <div class="camp-header relative bg-gradient-to-r from-blue-700 to-indigo-800 p-8 text-white">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                <div>
+                    <span class="camp-badge bg-yellow-400 text-blue-900 px-4 py-1 rounded-full text-sm font-semibold">Limited Seats</span>
+                    <h2 class="text-4xl font-extrabold mt-4">Summer Camp 2024</h2>
+                    <p class="text-lg mt-1">For Grades 8-10 • May 4 - June 26</p>
+                </div>
+                <div class="mt-6 md:mt-0 text-right">
+                    <p class="text-3xl font-extrabold text-yellow-300">Starting at ₹2,999</p>
+                    <a href="{% url 'admission' %}" class="inline-block mt-3 bg-yellow-400 hover:bg-yellow-500 text-blue-900 font-bold py-2 px-6 rounded-full shadow-md button-animate">
+                        Enroll Now
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="flex justify-center bg-white py-6">
+            <img src="{% static 'images/buniyaad/ScampTeam.jpeg' %}" alt="Summer Camp Team" class="w-full max-w-5xl rounded-xl shadow-lg">
+        </div>
+        <div class="camp-content bg-white p-8">
+            <div class="grid md:grid-cols-2 gap-10">
+                <div>
+                    <div class="highlights-box bg-blue-50 p-6 rounded-2xl border border-blue-100 shadow-sm">
+                        <h3 class="text-2xl font-bold text-blue-800 mb-5 flex items-center">
+                            Program Highlights
+                        </h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li>100% syllabus coverage with expert faculty</li>
+                            <li>Personal attention in small batches</li>
+                            <li>Daily doubt clearing sessions</li>
+                            <li>Special classes with IITians/NITians</li>
+                        </ul>
+                    </div>
+                    <div class="mt-8">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Course Fees</h3>
+                        <div class="grid grid-cols-2 gap-5">
+                            <div class="bg-blue-100 p-4 rounded-xl text-center shadow-md">
+                                <p class="text-sm text-gray-600">9th & 10th Grade</p>
+                                <p class="text-2xl font-bold text-blue-800 mt-1">₹4,499</p>
+                            </div>
+                            <div class="bg-blue-100 p-4 rounded-xl text-center shadow-md">
+                                <p class="text-sm text-gray-600">8th Grade</p>
+                                <p class="text-2xl font-bold text-blue-800 mt-1">₹2,999</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-3 italic">*Early bird discounts available</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-5">Our Expert Faculty</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <p class="font-bold">Subham Sir</p>
+                            <p class="text-sm text-red-600">B.Sc Maths (Hons)</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <p class="font-bold">Rajan Sharma</p>
+                            <p class="text-sm text-red-600">B.Tech (IIT Patna)</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <p class="font-bold">Satyam Kumar</p>
+                            <p class="text-sm text-red-600">B.Tech (NIT Patna)</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <p class="font-bold">Sonali Shah</p>
+                            <p class="text-sm text-red-600">MBBS (Biology)</p>
+                        </div>
+                    </div>
+                    <div class="mt-8 bg-blue-50 p-5 rounded-xl">
+                        <h3 class="font-bold text-blue-800 mb-2">Contact Information</h3>
+                        <p class="text-sm"><span class="font-medium">Location:</span> Janta Cinema Campus, Gopalganj</p>
+                        <p class="text-sm"><span class="font-medium">Phone:</span> 7488329365, 9643557068</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CBSE Courses -->
+    <section class="course-section mx-auto my-8 max-w-5xl p-8">
+        <div class="course-badge bg-yellow-400 text-white text-xs font-bold px-3 py-1 rounded-full inline-block mb-4">Most Popular</div>
+        <h2 class="course-title text-center mb-6">CBSE Courses (6th to 10th)</h2>
+        <div class="text-center mb-4">
+            <p class="text-lg font-semibold text-gray-700">Medium: English / Hindi</p>
+            <p class="text-md text-gray-600 mt-4">Comprehensive CBSE curriculum coverage with focus on conceptual understanding and exam preparation.</p>
+            <div class="features-box mt-6">
+                <h3 class="features-heading">Key Features:</h3>
+                <ul class="features-list space-y-2">
+                    <li>Small batch sizes for personalized attention</li>
+                    <li>Regular assessments and progress reports</li>
+                    <li>Interactive learning methods</li>
+                    <li>Doubt clearing sessions</li>
+                    <li>Special focus on weak areas</li>
+                </ul>
+            </div>
+        </div>
+        <div class="flex flex-wrap justify-center mt-6">
+            <span class="subject-chip">Mathematics</span>
+            <span class="subject-chip">Science</span>
+            <span class="subject-chip">Social Science</span>
+            <span class="subject-chip">English</span>
+            <span class="subject-chip">Sanskrit</span>
+            <span class="subject-chip">Biology</span>
+        </div>
+        <div class="text-center mt-8">
+            <span class="fee-badge">Fee: ₹800/month</span>
+            <a href="{% url 'admission' %}" class="cta-button ml-4 bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-6 rounded-full font-semibold shadow-md button-animate">Enroll Now</a>
+        </div>
+    </section>
+
+    <!-- BSEB Courses -->
+    <section class="course-section mx-auto my-8 max-w-5xl p-8">
+        <div class="course-badge bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full inline-block mb-4">Board Focused</div>
+        <h2 class="course-title text-center mb-6">BSEB Courses (9th to 10th)</h2>
+        <div class="text-center mb-4">
+            <p class="text-lg font-semibold text-gray-700">Medium: Hindi</p>
+            <p class="text-md text-gray-600 mt-4">Specialized coaching for Bihar School Examination Board (BSEB) curriculum with focus on Matric exam preparation.</p>
+            <div class="features-box mt-6">
+                <h3 class="features-heading">Key Benefits:</h3>
+                <ul class="features-list space-y-2">
+                    <li>Complete syllabus coverage with exam-oriented approach</li>
+                    <li>Previous year question paper analysis</li>
+                    <li>Chapter-wise test series</li>
+                    <li>Special grammar classes for English</li>
+                    <li>Practical demonstration for Science subjects</li>
+                </ul>
+            </div>
+        </div>
+        <div class="flex flex-wrap justify-center mt-6">
+            <span class="subject-chip">Mathematics</span>
+            <span class="subject-chip">Science</span>
+            <span class="subject-chip">Social Science</span>
+            <span class="subject-chip">English</span>
+            <span class="subject-chip">Sanskrit</span>
+        </div>
+        <div class="text-center mt-8">
+            <span class="fee-badge">Fee: ₹500/month</span>
+            <a href="{% url 'admission' %}" class="cta-button ml-4 bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-6 rounded-full font-semibold shadow-md button-animate">Enroll Now</a>
+        </div>
+    </section>
+
+    <!-- 11th & 12th Courses -->
+    <section class="course-section mx-auto my-8 max-w-5xl p-8">
+        <div class="course-badge bg-pink-500 text-white text-xs font-bold px-3 py-1 rounded-full inline-block mb-4">New Batch</div>
+        <h2 class="course-title text-center mb-6">11th & 12th (Maths & Arts Streams)</h2>
+        <div class="text-center mb-4">
+            <p class="text-lg font-semibold text-gray-700">Streams: Mathematics, Arts</p>
+            <p class="text-md text-gray-600">Regular & Doubt Classes by IITians/NEET Qualified</p>
+            <p class="text-md text-gray-600 mt-4">Comprehensive coaching for senior secondary students with specialized streams.</p>
+            <div class="features-box mt-6">
+                <h3 class="features-heading">Program Highlights:</h3>
+                <ul class="features-list space-y-2">
+                    <li>Detailed theory with practical applications</li>
+                    <li>Weekly tests and performance analysis</li>
+                    <li>Board exam and competitive exam preparation</li>
+                    <li>Special workshops for practical subjects</li>
+                    <li>Career counseling sessions</li>
+                </ul>
+            </div>
+        </div>
+        <div class="flex flex-wrap justify-center mt-6">
+            <span class="subject-chip">Mathematics</span>
+            <span class="subject-chip">Physics</span>
+            <span class="subject-chip">Chemistry</span>
+            <span class="subject-chip">Biology</span>
+            <span class="subject-chip">History</span>
+            <span class="subject-chip">Political Science</span>
+            <span class="subject-chip">Economics</span>
+        </div>
+        <div class="text-center mt-8">
+            <span class="fee-badge">Fee: ₹0000/month</span>
+            <a href="{% url 'admission' %}" class="cta-button ml-4 bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-6 rounded-full font-semibold shadow-md">Enroll Now</a>
+        </div>
+    </section>
+</div>
+{% endblock %}

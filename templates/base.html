@@ -1,0 +1,151 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Buniyaad - The Foundation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'css/nav.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="min-h-screen bg-white text-slate-900 page-loading">
+    <div id="page-loader" class="page-loader">
+        <div class="loader-inner">
+            <div class="loader-logo">
+                <img src="{% static 'images/buniyaad/logo.png' %}" alt="Buniyaad Loading">
+            </div>
+            <div class="loader-spinner"></div>
+            <p>Loading, please wait...</p>
+        </div>
+    </div>
+    <div class="min-h-screen flex flex-col page-root">
+        <header style="position:fixed;top:0;left:0;right:0;z-index:9999;background-color:#f8f9fa;">
+            <div class="navbar">
+                <div class="logo">
+                    <img src="{% static 'images/buniyaad/logo.png' %}" alt="Buniyaad-The Foundation Logo" class="logo-img">
+                    <div class="brand-container">
+                        <span class="brand-name">Buniyaad</span>
+                        <span class="brand-superscript">The Foundation</span>
+                    </div>
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <a href="{% url 'home' %}">Home</a>
+                    <a href="{% url 'about' %}">About</a>
+                    <a href="{% url 'facilities' %}">Facilities</a>
+                    <a href="{% url 'gallery' %}">Gallery</a>
+                    <a href="{% url 'courses' %}">Courses</a>
+                    <a href="{% url 'admission' %}">Admission</a>
+                    <a href="{% url 'contact' %}">Contact</a>
+                    {% if request.user.is_authenticated %}
+                        <form action="{% url 'auth:logout' %}" method="post" style="display:inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="login-link logout-link button-animate" style="border:none; cursor:pointer;">
+                                Logout
+                            </button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'auth:login' %}" class="login-link button-animate">
+                            Login
+                        </a>
+                    {% endif %}
+                </div>
+                <span class="menu-icon" onclick="toggleMenu()">&#9776;</span>
+            </div>
+        </header>
+        <main class="flex-1" style="margin-top:72px;">
+            {% block content %}{% endblock %}
+        </main>
+        <div class="bf-footer-main">
+            <div class="bf-footer-container">
+                <div class="bf-footer-grids">
+                    <div class="bf-footer-grid">
+                        <h4 class="bf-footer-heading">Quick Links</h4>
+                        <ul class="bf-footer-nav">
+                            <li><a href="{% url 'home' %}">Home</a></li>
+                            <li><a href="{% url 'about' %}">About Us</a></li>
+                            <li><a href="{% url 'courses' %}">Courses</a></li>
+                            <li><a href="#">Faculty</a></li>
+                            <li><a href="#">Results</a></li>
+                            <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                        </ul>
+                    </div>
+                    <div class="bf-footer-grid">
+                        <h4 class="bf-footer-heading">Resources</h4>
+                        <ul class="bf-footer-nav">
+                            <li><a href="https://drive.google.com/uc?export=download&id=your-brochure-link">Download Brochure</a></li>
+                            <li><a href="#">Syllabus</a></li>
+                            <li><a href="#">Sample Papers</a></li>
+                            <li><a href="#">Study Materials</a></li>
+                            <li><a href="#">Blog & Tips</a></li>
+                        </ul>
+                    </div>
+                    <div class="bf-footer-grid">
+                        <h4 class="bf-footer-heading">Contact Info</h4>
+                        <ul class="bf-contact-details">
+                            <li><i class="bf-icon bf-icon-location"></i> Janata Cinema Campus, Gopalganj, Bihar</li>
+                            <li><i class="bf-icon bf-icon-phone"></i> +91-7488329365</li>
+                            <li><i class="bf-icon bf-icon-phone-alt"></i> +91-9643557068</li>
+                            <li><i class="bf-icon bf-icon-email"></i> <a href="mailto:contact@thebuniyaad.com">contact@thebuniyaad.com</a></li>
+                        </ul>
+                    </div>
+                    <div class="bf-footer-grid">
+                        <h4 class="bf-footer-heading">Opening Hours</h4>
+                        <ul class="bf-timing">
+                            <li>Monday - Friday: 8:00 AM - 6:00 PM</li>
+                            <li>Saturday: 8:00 AM - 2:00 PM</li>
+                            <li>Sunday: Closed</li>
+                        </ul>
+                        <div class="bf-brochure-btn">
+                            <a href="https://drive.google.com/uc?export=download&id=your-brochure-link" class="bf-btn-brochure">Download Brochure</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bf-footer-bottom">
+            <div class="bf-footer-inner">
+                <div class="bf-footer-brand">
+                    <div class="bf-footer-brand-logo">
+                        <img src="{% static 'images/buniyaad/logo.png' %}" alt="Buniyaad logo">
+                    </div>
+                    <div class="bf-footer-brand-text">
+                        Buniyaad · The Foundation
+                    </div>
+                </div>
+                <div class="bf-social-links">
+                    <a href="https://www.facebook.com/buniyaad.foundation" target="_blank" aria-label="Facebook">
+                        <i class="bf-social-icon bf-icon-fb"></i>
+                    </a>
+                    <a href="https://twitter.com/BuniyaadFoundation" target="_blank" aria-label="Twitter">
+                        <i class="bf-social-icon bf-icon-tw"></i>
+                    </a>
+                    <a href="https://www.instagram.com/buniyaadfoundation" target="_blank" aria-label="Instagram">
+                        <i class="bf-social-icon bf-icon-ig"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/buniyaad-foundation" target="_blank" aria-label="LinkedIn">
+                        <i class="bf-social-icon bf-icon-li"></i>
+                    </a>
+                    <a href="https://www.youtube.com/c/BuniyaadFoundation" target="_blank" aria-label="YouTube">
+                        <i class="bf-social-icon bf-icon-yt"></i>
+                    </a>
+                </div>
+                <div class="bf-back-to-top">
+                    <a href="#top" aria-label="Back to top">
+                        <i class="bf-icon bf-icon-up"></i>TOP
+                    </a>
+                </div>
+                <div class="footer-copyright">
+                    <p>&copy; {% now "Y" %} Buniyaad - The Foundation. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% block extra_js %}
+    <script src="{% static 'js/nav.js' %}"></script>
+    <script src="{% static 'js/animations.js' %}"></script>
+    {% endblock %}
+</body>
+</html>

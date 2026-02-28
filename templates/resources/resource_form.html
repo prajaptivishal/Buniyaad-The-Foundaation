@@ -1,0 +1,282 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-8">
+    <div class="mb-6 flex items-center justify-between gap-4">
+        <div>
+            <h1 class="text-lg font-semibold text-slate-900">
+                {{ title }}
+            </h1>
+            <p class="text-xs text-slate-500">
+                Upload notes and videos for the selected class and subject.
+            </p>
+        </div>
+        <div class="flex flex-col items-end gap-3">
+            {% if request.user.is_authenticated and request.user.is_staff_like %}
+                <div class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 p-1 text-xs">
+                    <a
+                        href="{% url 'resources:resource_search' %}"
+                        class="px-3 py-1 rounded-full bg-white text-slate-800 font-medium shadow-sm"
+                    >
+                        Resources
+                    </a>
+                    <a
+                        href="{% url 'dashboard:admin_user_dashboard' %}"
+                        class="px-3 py-1 rounded-full text-slate-600 hover:text-slate-900"
+                    >
+                        Users
+                    </a>
+                </div>
+            {% endif %}
+            <a
+                href="{% url 'resources:resource_search' %}"
+                class="mt-1 rounded-md bg-slate-800 px-3 py-2 text-xs font-medium text-white hover:bg-slate-700"
+            >
+                Back to resources
+            </a>
+        </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg shadow-slate-200/70">
+        <form method="post" enctype="multipart/form-data" class="space-y-4">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="mb-4 space-y-2">
+                    {% for error in form.non_field_errors %}
+                        <div class="text-xs rounded-md px-3 py-2 bg-red-50 text-red-700 border border-red-200">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-1.5 md:col-span-2">
+                    <label class="block text-xs font-medium text-slate-700">
+                        Title
+                    </label>
+                    {{ form.title }}
+                    {% if form.title.errors %}
+                        <p class="text-[11px] text-red-400 mt-1">
+                            {{ form.title.errors.0 }}
+                        </p>
+                    {% endif %}
+                </div>
+
+                <div class="space-y-1.5 md:col-span-2">
+                    <label class="block text-xs font-medium text-slate-700">
+                        Description
+                    </label>
+                    {{ form.description }}
+                    {% if form.description.errors %}
+                        <p class="text-[11px] text-red-400 mt-1">
+                            {{ form.description.errors.0 }}
+                        </p>
+                    {% endif %}
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-medium text-slate-700">
+                        Type
+                    </label>
+                    {{ form.resource_type }}
+                    {% if form.resource_type.errors %}
+                        <p class="text-[11px] text-red-400 mt-1">
+                            {{ form.resource_type.errors.0 }}
+                        </p>
+                    {% endif %}
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-medium text-slate-700">
+                        Allowed classes
+                    </label>
+                    {{ form.allowed_classes }}
+                    {% if form.allowed_classes.errors %}
+                        <p class="text-[11px] text-red-400 mt-1">
+                            {{ form.allowed_classes.errors.0 }}
+                        </p>
+                    {% endif %}
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-medium text-slate-700">
+                        Subject
+                    </label>
+                    {{ form.subject }}
+                    {% if form.subject.errors %}
+                        <p class="text-[11px] text-red-400 mt-1">
+                            {{ form.subject.errors.0 }}
+                        </p>
+                    {% endif %}
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-medium text-slate-700">
+                        Chapter
+                    </label>
+                    {{ form.chapter }}
+                    {% if form.chapter.errors %}
+                        <p class="text-[11px] text-red-400 mt-1">
+                            {{ form.chapter.errors.0 }}
+                        </p>
+                    {% endif %}
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-medium text-slate-300">
+                        File (for notes)
+                    </label>
+                    {{ form.file }}
+                    {% if form.file.errors %}
+                        <p class="text-[11px] text-red-400 mt-1">
+                            {{ form.file.errors.0 }}
+                        </p>
+                    {% endif %}
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-medium text-slate-300">
+                        Video URL
+                    </label>
+                    {{ form.video_url }}
+                    {% if form.video_url.errors %}
+                        <p class="text-[11px] text-red-400 mt-1">
+                            {{ form.video_url.errors.0 }}
+                        </p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-4">
+                <label class="inline-flex items-center gap-2 text-xs text-slate-700">
+                    {{ form.is_published }}
+                    <span>Published</span>
+                </label>
+                <div class="flex gap-3">
+                    <a
+                        href="{% url 'resources:resource_search' %}"
+                        class="rounded-md bg-slate-800 px-4 py-2 text-xs font-medium text-slate-100 hover:bg-slate-700"
+                    >
+                        Cancel
+                    </a>
+                    <button
+                        type="submit"
+                        class="rounded-md bg-blue-500 px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-blue-500/30 hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/80"
+                    >
+                        Save resource
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+(function () {
+    var classSelect = document.getElementById("id_allowed_classes");
+    var subjectSelect = document.getElementById("id_subject");
+    var chapterSelect = document.getElementById("id_chapter");
+    if (!classSelect || !subjectSelect || !chapterSelect) {
+        return;
+    }
+
+    var initialSubjectId = subjectSelect.value || "";
+    var initialChapterId = chapterSelect.value || "";
+
+    function clearOptions(selectEl, placeholderText) {
+        while (selectEl.firstChild) {
+            selectEl.removeChild(selectEl.firstChild);
+        }
+        var placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = placeholderText;
+        selectEl.appendChild(placeholder);
+    }
+
+    function getSelectedClassIds() {
+        var ids = [];
+        for (var i = 0; i < classSelect.options.length; i++) {
+            var opt = classSelect.options[i];
+            if (opt.selected && opt.value) {
+                ids.push(opt.value);
+            }
+        }
+        return ids;
+    }
+
+    function fetchSubjects() {
+        var ids = getSelectedClassIds();
+        clearOptions(subjectSelect, "Select subject");
+        clearOptions(chapterSelect, "Select chapter");
+        if (!ids.length) {
+            return;
+        }
+        var url = "{% url 'resources:subjects_for_classes' %}?class_ids=" + encodeURIComponent(ids.join(","));
+        fetch(url, {
+            headers: {
+                "X-Requested-With": "XMLHttpRequest"
+            }
+        })
+            .then(function (response) { return response.json(); })
+            .then(function (data) {
+                var subjects = data.subjects || [];
+                subjects.forEach(function (subject) {
+                    var option = document.createElement("option");
+                    option.value = subject.id;
+                    option.textContent = subject.class_name + " · " + subject.name;
+                    subjectSelect.appendChild(option);
+                });
+                if (initialSubjectId) {
+                    subjectSelect.value = initialSubjectId;
+                    fetchChapters();
+                }
+            })
+            .catch(function () { });
+    }
+
+    function fetchChapters() {
+        var subjectId = subjectSelect.value;
+        clearOptions(chapterSelect, "Select chapter");
+        if (!subjectId) {
+            return;
+        }
+        var url = "{% url 'resources:chapters_for_subject' %}?subject_id=" + encodeURIComponent(subjectId);
+        fetch(url, {
+            headers: {
+                "X-Requested-With": "XMLHttpRequest"
+            }
+        })
+            .then(function (response) { return response.json(); })
+            .then(function (data) {
+                var chapters = data.chapters || [];
+                chapters.forEach(function (chapter) {
+                    var option = document.createElement("option");
+                    option.value = chapter.id;
+                    option.textContent = chapter.name;
+                    chapterSelect.appendChild(option);
+                });
+                if (initialChapterId) {
+                    chapterSelect.value = initialChapterId;
+                }
+                initialChapterId = "";
+            })
+            .catch(function () { });
+    }
+
+    classSelect.addEventListener("change", function () {
+        initialSubjectId = "";
+        initialChapterId = "";
+        fetchSubjects();
+    });
+    subjectSelect.addEventListener("change", function () {
+        initialChapterId = "";
+        fetchChapters();
+    });
+
+    if (initialSubjectId) {
+        fetchSubjects();
+    }
+})();
+</script>
+{% endblock %}

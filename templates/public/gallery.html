@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/gallery.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="simple-gallery">
+    <div class="container">
+        <h2 class="gallery-title">Our Coaching Events</h2>
+        <p class="gallery-description">Capturing moments of learning and growth</p>
+
+        <div class="photo-grid">
+            <div class="photo-item">
+                <img src="{% static 'images/buniyaad/awar2.jpg' %}" alt="Workshop session with participants" loading="lazy">
+                <div class="photo-caption">Leadership Workshop - June 2023</div>
+            </div>
+
+            <div class="photo-item">
+                <img src="{% static 'images/buniyaad/award1.jpg' %}" alt="Group coaching session" loading="lazy">
+                <div class="photo-caption">Group Coaching - April 2023</div>
+            </div>
+
+            <div class="photo-item">
+                <img src="{% static 'images/buniyaad/Pdsirteach.jpg' %}" alt="One-on-one coaching" loading="lazy">
+                <div class="photo-caption">Personal Session - March 2023</div>
+            </div>
+
+            <div class="photo-item">
+                <img src="{% static 'images/buniyaad/teacher1.jpg' %}" alt="Conference presentation" loading="lazy">
+                <div class="photo-caption">Annual Conference - January 2023</div>
+            </div>
+
+            <div class="photo-item">
+                <img src="{% static 'images/buniyaad/teachers_stu.jpg' %}" alt="Team building exercise" loading="lazy">
+                <div class="photo-caption">Team Building - November 2022</div>
+            </div>
+
+            <div class="photo-item">
+                <img src="{% static 'images/buniyaad/stud2.jpg' %}" alt="Networking event" loading="lazy">
+                <div class="photo-caption">Networking Mixer - September 2022</div>
+            </div>
+        </div>
+
+        <div class="upload-notice">
+            <p>New event photos added monthly</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

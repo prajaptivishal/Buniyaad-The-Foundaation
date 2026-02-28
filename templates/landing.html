@@ -1,0 +1,374 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/landing.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="bg-slate-50 text-slate-900">
+    <section class="border-b border-slate-200 bg-slate-50 home-slider-section">
+        <div class="w-full overflow-hidden">
+            <div class="slider-container">
+                <div class="slider-card rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-lg shadow-slate-200/80">
+                    <div id="hero-slider" class="h-full w-full relative">
+                        <div class="hero-slide absolute inset-0 opacity-100 transition-opacity duration-700 ease-out">
+                            <img
+                                src="{% static 'images/buniyaad/sliderteam.png' %}"
+                                alt="Buniyaad - The Foundation team banner"
+                                class="h-full w-full object-cover"
+                            >
+                        </div>
+                        <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-700 ease-out">
+                            <img
+                                src="{% static 'images/buniyaad/slideresult.png' %}"
+                                alt="Buniyaad - The Foundation results banner"
+                                class="h-full w-full object-cover"
+                            >
+                        </div>
+                        <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-700 ease-out">
+                            <img
+                                src="{% static 'images/buniyaad/Scamp.png' %}"
+                                alt="Buniyaad - The Foundation camp banner"
+                                class="h-full w-full object-cover"
+                            >
+                        </div>
+                    </div>
+                    <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2">
+                        <button type="button" class="hero-dot h-2.5 w-2.5 rounded-full bg-sky-600"></button>
+                        <button type="button" class="hero-dot h-2.5 w-2.5 rounded-full bg-slate-300"></button>
+                        <button type="button" class="hero-dot h-2.5 w-2.5 rounded-full bg-slate-300"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="border-b border-slate-200 bg-white">
+        <div class="max-w-6xl mx-auto px-4 py-8 md:py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
+                    <div class="rounded-xl border border-slate-200 bg-white p-4 flex flex-col items-start gap-1 shadow-sm shadow-slate-200/70 button-animate">
+                    <div class="text-xl text-sky-600">
+                        👨‍🏫
+                    </div>
+                    <h3 class="text-sm font-semibold text-slate-900">
+                        Expert Teachers
+                    </h3>
+                    <p class="text-slate-600 text-xs">
+                        Highly qualified and dedicated faculty for every subject.
+                    </p>
+                </div>
+                <div class="rounded-xl border border-slate-200 bg-white p-4 flex flex-col items-start gap-1 shadow-sm shadow-slate-200/70 button-animate">
+                    <div class="text-xl text-sky-600">
+                        🎥
+                    </div>
+                    <h3 class="text-sm font-semibold text-slate-900">
+                        Video Classes
+                    </h3>
+                    <p class="text-slate-600 text-xs">
+                        Topic-wise video lectures for revision and clarity.
+                    </p>
+                </div>
+                <div class="rounded-xl border border-slate-200 bg-white p-4 flex flex-col items-start gap-1 shadow-sm shadow-slate-200/70 button-animate">
+                    <div class="text-xl text-sky-600">
+                        📚
+                    </div>
+                    <h3 class="text-sm font-semibold text-slate-900">
+                        Study Materials
+                    </h3>
+                    <p class="text-slate-600 text-xs">
+                        Structured notes, assignments, and practice sets.
+                    </p>
+                </div>
+                <div class="rounded-xl border border-slate-200 bg-white p-4 flex flex-col items-start gap-1 shadow-sm shadow-slate-200/70 button-animate">
+                    <div class="text-xl text-sky-600">
+                        ✅
+                    </div>
+                    <h3 class="text-sm font-semibold text-slate-900">
+                        Online Exams
+                    </h3>
+                    <p class="text-slate-600 text-xs">
+                        Regular e-assessments and performance tracking.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="border-b border-slate-200 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-4 py-8 md:py-12">
+            <h2 class="text-xl md:text-2xl font-semibold text-slate-900 mb-4">
+                Glimpses from Buniyaad – The Foundation
+            </h2>
+            <p class="text-sm text-slate-600 mb-6">
+                Moments from our classrooms, events, and student journeys at the institute.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm shadow-slate-200/70">
+                    <img
+                        src="{% static 'images/buniyaad/studnets.jpg' %}"
+                        alt="Students at Buniyaad - The Foundation"
+                        class="h-44 w-full object-cover md:h-56"
+                    >
+                </div>
+                <div class="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm shadow-slate-200/70">
+                    <img
+                        src="{% static 'images/buniyaad/stud1.jpg' %}"
+                        alt="Classroom environment at Buniyaad - The Foundation"
+                        class="h-44 w-full object-cover md:h-56"
+                    >
+                </div>
+                <div class="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm shadow-slate-200/70">
+                    <img
+                        src="{% static 'images/buniyaad/teacherday.jpg' %}"
+                        alt="Teacher's Day celebration at Buniyaad - The Foundation"
+                        class="h-44 w-full object-cover md:h-56"
+                    >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white">
+        <div class="testimonial-container">
+            <h2>What Our Students Say</h2>
+            <div class="main-testimonial">
+                <div class="testimonial-content">
+                    <div class="testimonial-image">
+                        <img id="mainTestimonialImage" src="" alt="Student">
+                    </div>
+                    <div class="testimonial-text">
+                        <p id="mainTestimonialText"></p>
+                        <div class="student-info">
+                            <strong id="mainTestimonialName"></strong>
+                            <span id="mainTestimonialRank"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-thumbnails">
+                <div class="thumbnails-container" id="thumbnailsContainer"></div>
+            </div>
+            <div class="testimonial-controls">
+                <button id="prevBtn">❮</button>
+                <button id="nextBtn">❯</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="border-b border-slate-200 bg-white">
+        <div class="max-w-6xl mx-auto px-4 py-10 md:py-14">
+            <h2 class="text-xl md:text-2xl font-semibold text-slate-900 mb-4">
+                Latest educational news and links
+            </h2>
+            <p class="text-sm text-slate-600 mb-6">
+                Stay updated with official boards and resources.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                <a
+                    href="https://ncert.nic.in"
+                    target="_blank"
+                    class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm shadow-slate-200/70 hover:border-sky-500/60 hover:bg-sky-50"
+                >
+                    <div class="h-12 w-12 flex items-center justify-center rounded-full bg-white border border-slate-200 overflow-hidden">
+                        <img src="{% static 'images/buniyaad/ncert.jpg' %}" alt="NCERT logo" class="h-full w-full object-contain">
+                    </div>
+                    <div>
+                        <div class="font-semibold text-slate-900">
+                            NCERT
+                        </div>
+                        <div class="text-xs text-slate-600">
+                            National Council of Educational Research and Training
+                        </div>
+                    </div>
+                </a>
+                <a
+                    href="https://www.cbse.gov.in"
+                    target="_blank"
+                    class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm shadow-slate-200/70 hover:border-sky-500/60 hover:bg-sky-50"
+                >
+                    <div class="h-12 w-12 flex items-center justify-center rounded-full bg-white border border-slate-200 overflow-hidden">
+                        <img src="{% static 'images/buniyaad/cbse.webp' %}" alt="CBSE logo" class="h-full w-full object-contain">
+                    </div>
+                    <div>
+                        <div class="font-semibold text-slate-900">
+                            CBSE
+                        </div>
+                        <div class="text-xs text-slate-600">
+                            Central Board of Secondary Education
+                        </div>
+                    </div>
+                </a>
+                <a
+                    href="http://biharboardonline.bihar.gov.in"
+                    target="_blank"
+                    class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm shadow-slate-200/70 hover:border-sky-500/60 hover:bg-sky-50"
+                >
+                    <div class="h-12 w-12 flex items-center justify-center rounded-full bg-white border border-slate-200 overflow-hidden">
+                        <img src="{% static 'images/buniyaad/biharlogo.jpg' %}" alt="Bihar Board logo" class="h-full w-full object-contain">
+                    </div>
+                    <div>
+                        <div class="font-semibold text-slate-900">
+                            Bihar Board
+                        </div>
+                        <div class="text-xs text-slate-600">
+                            Bihar School Examination Board
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="border-b border-slate-200 bg-white">
+        <div class="max-w-6xl mx-auto px-4 py-10 md:py-14">
+            <h2 class="text-xl md:text-2xl font-semibold text-slate-900 mb-2 text-center">
+                Why you should join Buniyaad – The Foundation
+            </h2>
+            <div class="w-16 h-0.5 bg-sky-600 mx-auto mb-8"></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm">
+                <p class="text-slate-600 leading-relaxed">
+                    At Buniyaad – The Foundation, students consistently achieve excellent results in both
+                    board exams and competitive exams. We focus on personalized attention for each student,
+                    ensuring that they not only excel academically but also build strong conceptual
+                    foundations. Our students have shown remarkable improvement from the time of admission
+                    to final results. We provide dedicated support for both State Board and CBSE exams,
+                    including theory completion, writing skills enhancement, and test preparation.
+                </p>
+                <p class="text-slate-600 leading-relaxed">
+                    Our classroom sessions and doubt-solving interactions are led by highly experienced
+                    faculty, ensuring a smooth learning experience. Each subject is handled by an expert,
+                    making the program coherent and efficient. The study material, assignments, and test
+                    papers are carefully curated to be up-to-date and error-free. Our approach caters to
+                    all kinds of students, from top rankers to those strengthening their basics, so that
+                    every learner can move towards maximum success.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="border-b border-slate-200 bg-white">
+        <div class="max-w-6xl mx-auto px-4 py-10 md:py-14">
+            <h2 class="text-xl md:text-2xl font-semibold text-slate-900 mb-6">
+                Admission and enquiry
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-sm">
+                <div class="rounded-xl border border-slate-200 bg-white p-4 flex flex-col gap-2 shadow-sm shadow-slate-200/70">
+                    <h3 class="text-sm font-semibold text-slate-900">
+                        Procedure
+                    </h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Admission test based on NCERT syllabus for the respective class (State Board and CBSE).
+                    </p>
+                    <a
+                        href="https://drive.google.com/open?id=0B31Bwc7Ou3YIVDRnemgxang1Ukk"
+                        target="_blank"
+                        class="mt-auto inline-flex items-center justify-center rounded-md bg-sky-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-sky-700"
+                    >
+                        Get brochure
+                    </a>
+                </div>
+                <div class="rounded-xl border border-slate-200 bg-white p-4 flex flex-col gap-2 shadow-sm shadow-slate-200/70">
+                    <h3 class="text-sm font-semibold text-slate-900">
+                        Registration
+                    </h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Register online or offline. For offline test and details, contact the office.
+                    </p>
+                    <a
+                        href="https://thebuniyaad.com/admission.html"
+                        target="_blank"
+                        class="mt-auto inline-flex items-center justify-center rounded-md bg-sky-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-sky-700"
+                    >
+                        Register now
+                    </a>
+                </div>
+                <div class="rounded-xl border border-slate-200 bg-white p-4 flex flex-col gap-2 shadow-sm shadow-slate-200/70">
+                    <h3 class="text-sm font-semibold text-slate-900">
+                        Admission Test
+                    </h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Students scoring at least 70% in the admission test can enroll in our courses.
+                    </p>
+                    <a
+                        href="#"
+                        class="mt-auto inline-flex items-center justify-center rounded-md bg-sky-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-sky-700"
+                    >
+                        Take test
+                    </a>
+                </div>
+                <div class="rounded-xl border border-slate-200 bg-white p-4 flex flex-col gap-2 shadow-sm shadow-slate-200/70">
+                    <h3 class="text-sm font-semibold text-slate-900">
+                        Any enquiry
+                    </h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        For admission-related queries, connect with us or visit the contact page.
+                    </p>
+                    <a
+                        href="https://thebuniyaad.com/contact.html"
+                        target="_blank"
+                        class="mt-auto inline-flex items-center justify-center rounded-md bg-sky-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-sky-700"
+                    >
+                        Contact now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- (sections removed as per latest home-page layout request) -->
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{{ block.super }}
+<script>
+    window.BUNIYAAD_TESTIMONIAL_IMAGES = {
+        alok: "{% static 'images/buniyaad/alok.jpeg' %}",
+        vaibhav: "{% static 'images/buniyaad/vaibhav.jpeg' %}",
+        nitesh: "{% static 'images/buniyaad/nitesh.jpeg' %}",
+        piyush: "{% static 'images/buniyaad/piyush.jpeg' %}",
+    };
+</script>
+<script src="{% static 'js/index.js' %}"></script>
+<script>
+    (function () {
+        var slider = document.getElementById("hero-slider");
+        if (!slider) return;
+        var slides = slider.getElementsByClassName("hero-slide");
+        var dots = document.getElementsByClassName("hero-dot");
+        if (!slides.length) return;
+        var index = 0;
+
+        function showSlide(newIndex) {
+            for (var i = 0; i < slides.length; i++) {
+                slides[i].style.opacity = i === newIndex ? "1" : "0";
+            }
+            for (var j = 0; j < dots.length; j++) {
+                dots[j].style.backgroundColor = j === newIndex ? "#0369a1" : "#e5e7eb";
+            }
+            index = newIndex;
+        }
+
+        function nextSlide() {
+            var next = (index + 1) % slides.length;
+            showSlide(next);
+        }
+
+        var intervalId = setInterval(nextSlide, 5000);
+
+        for (var k = 0; k < dots.length; k++) {
+            (function (dotIndex) {
+                if (!dots[dotIndex]) return;
+                dots[dotIndex].addEventListener("click", function () {
+                    showSlide(dotIndex);
+                    clearInterval(intervalId);
+                    intervalId = setInterval(nextSlide, 5000);
+                });
+            })(k);
+        }
+
+        showSlide(0);
+    })();
+</script>
+{% endblock %}
